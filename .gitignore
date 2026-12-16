@@ -1,0 +1,23 @@
+# Yerel gizli yapilandirma
+config.properties
+.env
+
+# Maven / Java derleme ciktilari
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE dosyalari
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Isletim sistemi dosyalari
+.DS_Store
+Thumbs.db
