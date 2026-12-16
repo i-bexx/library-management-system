@@ -1,0 +1,15 @@
+package com.library.model.enums;
+
+public enum EventType {
+    LOAN_CREATED,
+    BOOK_RETURNED,
+    RESERVATION_CREATED,
+    RESERVATION_READY,
+    RESERVATION_CANCELLED,
+    COPY_STATE_CHANGED,
+    SETTINGS_UPDATED,
+    MEMBER_CREATED,
+    BOOK_CREATED,
+    BOOK_UPDATED,
+    BOOK_DELETED
+}

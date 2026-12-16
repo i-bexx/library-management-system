@@ -1,0 +1,23 @@
+package com.library.model.enums;
+
+public enum Permission {
+    // Uye yetkileri
+    SEARCH_BOOKS,
+    VIEW_OWN_PROFILE,
+    UPDATE_OWN_PROFILE,
+    VIEW_OWN_LOANS,
+    CREATE_RESERVATION,
+    CANCEL_OWN_RESERVATION,
+    VIEW_OWN_NOTIFICATIONS,
+
+    // Personel yetkileri
+    MANAGE_MEMBERS,
+    VIEW_ALL_LOANS,
+    MANAGE_BOOKS,
+    MANAGE_BOOK_COPIES,
+    ISSUE_LOAN,
+    PROCESS_RETURN,
+    MANAGE_RESERVATIONS,
+    MANAGE_SETTINGS,
+    VIEW_AUDIT_LOGS
+}
