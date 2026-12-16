@@ -6,9 +6,10 @@ import com.library.util.PasswordUtil;
 import java.util.UUID;
 
 /**
- * FACTORY METHOD DESIGN PATTERN (Zorunlu Desen 2):
- * Kullanici olusturma surecini kapsuller. Ortak dogrulama, UUID ve BCrypt sifre hashleme
- * burada yapilir; somut AbstractUser alt sinifinin (Member veya Staff) uretimi alt siniflara birakilir.
+ * FACTORY METHOD DESIGN PATTERN (Required Pattern 2):
+ * Encapsulates user creation. Shared validation, UUID generation, and BCrypt password hashing
+ * live here, while instantiation of the concrete AbstractUser subclass (Member or Staff)
+ * is delegated to subclasses.
  */
 public abstract class UserFactory {
 

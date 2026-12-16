@@ -13,8 +13,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * OBSERVER 1: Kitap iade edildiginde veya bir rezervasyon iptal edildiginde
- * bekleme listesindeki (FIFO) ilk uyeye kopyayi otomatik atar (READY) ve bildirim olusturur.
+ * OBSERVER 1: When a book is returned or a reservation is cancelled, automatically assigns
+ * the freed copy to the first pending member in the FIFO queue (READY) and sends a notification.
  */
 public class ReservationQueueObserver implements LibraryEventObserver {
 

@@ -1,9 +1,9 @@
 -- ============================================================================
--- PRJ-1: Kutuphane Yonetim Sistemi - Sunum ve Test Ornek Verileri (Seed Data)
--- Tum ornek hesaplarin sifresi: 123456 (BCrypt hash ile dogrulanmistir)
+-- PRJ-1: Library Management System - Demo & Test Seed Data
+-- Password for all sample accounts: 123456 (verified BCrypt hash)
 -- ============================================================================
 
--- 1. KULLANICILAR (1 Personel + 2 Uye)
+-- 1. USERS (1 Staff + 2 Members)
 INSERT INTO users (id, user_number, username, email, password_hash, full_name, phone, role, department, active)
 VALUES
     ('usr-staff-0001', 'STF-1001', 'personel1', 'personel1@kutuphane.edu.tr',
@@ -19,7 +19,7 @@ VALUES
      'Zeynep Kaya', '0555 200 0002', 'MEMBER', NULL, TRUE)
 ON CONFLICT (id) DO NOTHING;
 
--- 2. KITAPLAR (5 Katalog Kaydi)
+-- 2. BOOKS (5 Catalog Entries)
 INSERT INTO books (id, isbn, title, author, publisher, publication_year, category, shelf_location, description)
 VALUES
     ('bk-0001', '978-975-07-3860-9', 'Suc ve Ceza', 'Fyodor Dostoyevski', 'Is Bankasi Kultur', 2020, 'Klasik Roman', 'A-12', 'Rus edebiyatinin basyapiti.'),
@@ -29,7 +29,7 @@ VALUES
     ('bk-0005', '978-975-458-720-3', 'Sefiller', 'Victor Hugo', 'Is Bankasi Kultur', 2018, 'Klasik Roman', 'A-15', 'Fransiz edebiyatinin unutulmaz eseri.')
 ON CONFLICT (id) DO NOTHING;
 
--- 3. FIZIKSEL KITAP KOPYALARI (5 Durumu da Kapsayan 10 Kopya)
+-- 3. PHYSICAL BOOK COPIES (10 Copies Covering All 5 States)
 INSERT INTO book_copies (id, book_id, barcode, status, condition_notes)
 VALUES
     ('cpy-0001', 'bk-0001', 'CPY-1001', 'LOANED',    'Temiz kopya - Ali Yilmaz odunc aldi'),
@@ -48,45 +48,45 @@ VALUES
     ('cpy-0010', 'bk-0005', 'CPY-5001', 'AVAILABLE', 'Rafta mevcut')
 ON CONFLICT (id) DO NOTHING;
 
--- 4. ODUNC KAYITLARI (1 Aktif + 1 Gecikmis + 1 Gecmis Iade)
+-- 4. LOANS (1 Active + 1 Overdue + 1 Returned History)
 INSERT INTO loans (id, member_id, staff_id, book_copy_id, loan_date, due_date, return_date, late_days, fine_amount, fine_strategy_used, status, notes)
 VALUES
-    -- Aktif zamaninda odunc (Suc ve Ceza - CPY-1001)
+    -- Active on-time loan (Suc ve Ceza - CPY-1001)
     ('ln-0001', 'usr-member-0001', 'usr-staff-0001', 'cpy-0001',
      CURRENT_TIMESTAMP - INTERVAL '3 days', CURRENT_TIMESTAMP + INTERVAL '11 days',
      NULL, 0, 0.00, NULL, 'ACTIVE', 'Normal odunc islemi'),
 
-    -- 5 gun GECIKMIS odunc (Clean Code - CPY-2001) -> Sunumda Strategy ile ceza testi icin!
+    -- 5 days OVERDUE loan (Clean Code - CPY-2001) -> For fine strategy demo during presentation
     ('ln-0002', 'usr-member-0001', 'usr-staff-0001', 'cpy-0004',
      CURRENT_TIMESTAMP - INTERVAL '19 days', CURRENT_TIMESTAMP - INTERVAL '5 days',
      NULL, 0, 0.00, NULL, 'ACTIVE', 'Gecikme cezasi demo kaydi'),
 
-    -- Gecmis tamamlanmis odunc (1984 - CPY-4001)
+    -- Completed historical loan (1984 - CPY-4001)
     ('ln-0003', 'usr-member-0001', 'usr-staff-0001', 'cpy-0008',
      CURRENT_TIMESTAMP - INTERVAL '30 days', CURRENT_TIMESTAMP - INTERVAL '16 days',
      CURRENT_TIMESTAMP - INTERVAL '14 days', 2, 10.00, 'STANDARD', 'RETURNED', '2 gun gecikmeli iade edildi')
 ON CONFLICT (id) DO NOTHING;
 
--- 5. REZERVASYONLAR (1 Sirada Bekleyen + 1 Hazir Ayrilmis)
+-- 5. RESERVATIONS (1 Pending + 1 Ready)
 INSERT INTO reservations (id, member_id, book_id, assigned_copy_id, request_date, expires_at, status, notes)
 VALUES
-    -- Zeynep, Suc ve Ceza icin sirada bekliyor (CPY-1001 iade edilince Observer otomatik ayiracak!)
+    -- Zeynep is waiting in queue for Suc ve Ceza (auto-assigned by Observer when CPY-1001 is returned)
     ('res-0001', 'usr-member-0002', 'bk-0001', NULL,
      CURRENT_TIMESTAMP - INTERVAL '1 day', NULL, 'PENDING', 'Bekleme listesi demo kaydi'),
 
-    -- Zeynep icin 1984 (CPY-4002) hazir ayrilmis
+    -- Copy CPY-4002 of 1984 is ready for pickup by Zeynep
     ('res-0002', 'usr-member-0002', 'bk-0004', 'cpy-0009',
      CURRENT_TIMESTAMP - INTERVAL '2 days', CURRENT_TIMESTAMP + INTERVAL '2 days', 'READY', 'Teslim almaya hazir')
 ON CONFLICT (id) DO NOTHING;
 
--- 6. BASLANGIC BILDIRIMLERI
+-- 6. INITIAL NOTIFICATIONS
 INSERT INTO notifications (id, user_id, title, message, notification_type, is_read)
 VALUES
     ('ntf-0001', 'usr-member-0001', 'Gecikme Hatirlatmasi', 'Clean Code (CPY-2001) kitabinin son iade tarihi 5 gun gecmistir.', 'OVERDUE', FALSE),
     ('ntf-0002', 'usr-member-0002', 'Rezervasyonunuz Hazir!', '1984 kitabi icin CPY-4002 kopyasi ayrilmistir. 2 gun icinde teslim alabilirsiniz.', 'RESERVATION_READY', FALSE)
 ON CONFLICT (id) DO NOTHING;
 
--- 7. BASLANGIC DENETIM GUNLUGU
+-- 7. INITIAL AUDIT LOGS
 INSERT INTO audit_logs (id, actor_user_id, action_type, entity_type, entity_id, description)
 VALUES
     ('aud-0001', 'usr-staff-0001', 'LOAN_CREATED', 'LOAN', 'ln-0001', 'Ali Yilmaz adina Suc ve Ceza (CPY-1001) odunc verildi.'),

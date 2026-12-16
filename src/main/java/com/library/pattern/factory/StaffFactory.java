@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Factory Method somut ureticisi: Kutuphane personeli (Staff) ve STF-... numarasi uretir.
+ * Concrete Factory Method creator: produces a library Staff member with an STF-... user number.
  */
 public class StaffFactory extends UserFactory {
 

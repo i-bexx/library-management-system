@@ -7,10 +7,10 @@ import com.library.pattern.strategy.StandardDailyFineStrategy;
 import java.math.BigDecimal;
 
 /**
- * SINGLETON DESIGN PATTERN (Zorunlu Desen 1):
- * Kutuphane sistem ayarlarini (maksimum odunc kitap, odunc suresi, gunluk gecikme cezasi,
- * rezervasyon tutma suresi ve aktif ceza stratejisi) uygulama genelinde thread-safe tek bir
- * ornek uzerinden yonetir ve PostgreSQL 'system_settings' tablosuyla senkron tutar.
+ * SINGLETON DESIGN PATTERN (Required Pattern 1):
+ * Manages system-wide library settings (max loan books, loan duration, daily fine amount,
+ * reservation hold days, and active fine strategy) through a single thread-safe instance
+ * synchronized with the PostgreSQL 'system_settings' table.
  */
 public final class LibraryConfigManager {
 

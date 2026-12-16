@@ -16,7 +16,7 @@ import javafx.scene.layout.VBox;
 import java.util.List;
 
 /**
- * Uyenin tum gecmis odunc ve iade islemlerini goruntuleme ekrani.
+ * Displays the member's complete loan and return history.
  */
 public class MemberHistoryPane extends VBox {
 

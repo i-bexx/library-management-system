@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 import java.util.function.Consumer;
 
 /**
- * Ortak Giris Ekrani (Uye ve Personel: kullanici adi, e-posta veya kullanici no + sifre).
+ * Shared Login View (Member and Staff: username, email, or user number + password).
  */
 public class LoginView extends VBox {
 

@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Personel Rezervasyon Yonetimi ve Uygun Kopya Eslestirme Ekrani.
+ * Staff Reservation Management and Available Copy Assignment View.
  */
 public class StaffReservationsPane extends VBox {
 

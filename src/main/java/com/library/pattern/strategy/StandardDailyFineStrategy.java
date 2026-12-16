@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * Standart gunluk ceza: her gecikme gunu icin sabit gunluk ceza tutari uygulanir.
+ * Standard daily fine strategy: applies a fixed daily rate for every overdue day.
  */
 public class StandardDailyFineStrategy implements FineCalculationStrategy {
 

@@ -8,7 +8,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Odunc alma islemi somut alt sinifi (AbstractLibraryTransaction'dan turer).
+ * Concrete subclass representing a book loan transaction (extends AbstractLibraryTransaction).
  */
 public class LoanTransaction extends AbstractLibraryTransaction {
 
@@ -24,7 +24,7 @@ public class LoanTransaction extends AbstractLibraryTransaction {
     private String fineStrategyUsed;
     private LoanStatus status;
 
-    // UI gosterimi icin join ile dolan okunur alanlar
+    // Transient joined fields for UI display
     private String memberName;
     private String memberNumber;
     private String bookTitle;

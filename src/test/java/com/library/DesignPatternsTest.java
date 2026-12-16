@@ -57,7 +57,7 @@ class DesignPatternsTest {
         assertTrue(member.verifyPassword("123456"));
         assertFalse(member.verifyPassword("yanlis"));
 
-        // RBAC polimorfik yetki kontrolu
+        // Polymorphic RBAC permission check
         assertTrue(member.hasPermission(Permission.SEARCH_BOOKS));
         assertFalse(member.hasPermission(Permission.MANAGE_BOOKS));
         assertTrue(staff.hasPermission(Permission.MANAGE_BOOKS));
@@ -76,7 +76,7 @@ class DesignPatternsTest {
         assertTrue(loan.getTransactionSummary().contains("Odunc"));
         assertTrue(res.getTransactionSummary().contains("Rezervasyon"));
 
-        // Gecersiz tarih kurali
+        // Invalid due date rule
         LoanTransaction invalidLoan = new LoanTransaction("ln-2", "mem-1", "stf-1", "cpy-1", now, now.minusDays(1), null);
         assertThrows(IllegalArgumentException.class, invalidLoan::validate);
     }
@@ -109,25 +109,25 @@ class DesignPatternsTest {
         copy.loan();
         assertEquals(CopyStatus.LOANED, copy.getStatus());
 
-        // Oduncteki kopya tekrar odunc verilemez
+        // A loaned copy cannot be loaned again
         assertThrows(IllegalStateException.class, copy::loan);
 
-        // LOANED -> RESERVED (bekleyen rezervasyon varsa)
+        // LOANED -> RESERVED (when a pending reservation exists)
         copy.returnCopy(true);
         assertEquals(CopyStatus.RESERVED, copy.getStatus());
 
-        // RESERVED -> AVAILABLE (rezervasyon iptali, sirada baska yoksa)
+        // RESERVED -> AVAILABLE (reservation cancelled with no next member in queue)
         copy.cancelReservation(false);
         assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
 
-        // AVAILABLE -> DAMAGED -> odunc verilemez -> restoreToShelf -> AVAILABLE
+        // AVAILABLE -> DAMAGED -> cannot be loaned -> restoreToShelf -> AVAILABLE
         copy.markDamaged();
         assertEquals(CopyStatus.DAMAGED, copy.getStatus());
         assertThrows(IllegalStateException.class, copy::loan);
         copy.restoreToShelf();
         assertEquals(CopyStatus.AVAILABLE, copy.getStatus());
 
-        // AVAILABLE -> LOST -> odunc verilemez -> restoreToShelf -> AVAILABLE
+        // AVAILABLE -> LOST -> cannot be loaned -> restoreToShelf -> AVAILABLE
         copy.markLost();
         assertEquals(CopyStatus.LOST, copy.getStatus());
         assertThrows(IllegalStateException.class, copy::loan);
@@ -144,12 +144,12 @@ class DesignPatternsTest {
         FineCalculationStrategy progressive = new ProgressiveFineStrategy();
         FineCalculationStrategy grace = new GracePeriodFineStrategy();
 
-        // 10 gun gecikme:
+        // 10 overdue days:
         // Standard: 10 * 10 = 100.00
         assertEquals(new BigDecimal("100.00"), standard.calculateFine(10, dailyRate));
         // Progressive: 7 * 10 + 3 * 15 = 115.00
         assertEquals(new BigDecimal("115.00"), progressive.calculateFine(10, dailyRate));
-        // GracePeriod: (10 - 2) * 10 = 80.00; 2 gun gecikmede 0.00
+        // GracePeriod: (10 - 2) * 10 = 80.00; 2 overdue days = 0.00
         assertEquals(new BigDecimal("80.00"), grace.calculateFine(10, dailyRate));
         assertEquals(new BigDecimal("0.00"), grace.calculateFine(2, dailyRate));
     }

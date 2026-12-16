@@ -1,8 +1,8 @@
 package com.library;
 
 /**
- * JavaFX uygulamasi icin harici baslatici.
- * IDE (VS Code / IntelliJ) uzerinden dogrudan "Run" ile sorunsuz calistirmayi saglar.
+ * External launcher for the JavaFX application.
+ * Enables smooth execution directly via IDE (VS Code / IntelliJ) "Run" actions.
  */
 public class Launcher {
     public static void main(String[] args) {

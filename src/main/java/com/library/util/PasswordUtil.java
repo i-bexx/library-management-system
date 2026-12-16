@@ -3,7 +3,7 @@ package com.library.util;
 import org.mindrot.jbcrypt.BCrypt;
 
 /**
- * BCrypt tabanli guvenli sifre hashleme ve dogrulama yardimcisi.
+ * BCrypt-based secure password hashing and verification utility.
  */
 public final class PasswordUtil {
 

@@ -16,7 +16,7 @@ import javafx.util.StringConverter;
 import java.math.BigDecimal;
 
 /**
- * Sistem Ayarlari Ekrani (Singleton LibraryConfigManager + Strategy FineCalculationStrategy secimi).
+ * System Settings View (manages Singleton LibraryConfigManager and Strategy FineCalculationStrategy).
  */
 public class StaffSettingsPane extends VBox {
 

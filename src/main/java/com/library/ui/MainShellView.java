@@ -20,8 +20,8 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * Rol Bazli Ana Kabuk (RBAC):
- * Giris yapan kullanicinin AbstractUser.getRole() degerine gore yalnizca yetkili sekmeleri gosterir.
+ * Role-Based Main Shell (RBAC):
+ * Renders only the navigation tabs permitted for the logged-in AbstractUser.getRole().
  */
 public class MainShellView extends BorderPane {
 

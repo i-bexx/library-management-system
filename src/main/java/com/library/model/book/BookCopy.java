@@ -8,8 +8,8 @@ import com.library.pattern.state.BookCopyStateResolver;
 import java.time.LocalDateTime;
 
 /**
- * Fiziksel kitap kopyasi (STATE PATTERN Context sinifi).
- * Tum durum gecisleri if-else / switch-case olmadan currentState uzerinden yonetilir.
+ * Physical book copy (STATE PATTERN Context class).
+ * All state transitions are delegated to currentState without if-else or switch-case chains.
  */
 public class BookCopy {
 
@@ -21,7 +21,7 @@ public class BookCopy {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-    // UI gosterimi icin join alanlari
+    // Transient joined fields for UI display
     private String bookTitle;
     private String bookAuthor;
     private String shelfLocation;

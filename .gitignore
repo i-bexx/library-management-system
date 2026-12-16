@@ -1,8 +1,8 @@
-# Yerel gizli yapilandirma
+# Local secret configuration
 config.properties
 .env
 
-# Maven / Java derleme ciktilari
+# Maven / Java build artifacts
 target/
 *.class
 *.jar
@@ -10,7 +10,7 @@ target/
 *.ear
 *.log
 
-# IDE dosyalari
+# IDE files
 .idea/
 *.iml
 .vscode/
@@ -18,6 +18,6 @@ target/
 .classpath
 .project
 
-# Isletim sistemi dosyalari
+# Operating system files
 .DS_Store
 Thumbs.db

@@ -1,9 +1,9 @@
 -- ============================================================================
--- PRJ-1: Kutuphane Yonetim Sistemi - PostgreSQL Veritabani Semasi
--- Tum birincil (PK) ve yabanci (FK) anahtarlar VARCHAR(36) (UUID) tipindedir.
+-- PRJ-1: Library Management System - PostgreSQL Database Schema
+-- All primary keys (PK) and foreign keys (FK) use VARCHAR(36) (UUID).
 -- ============================================================================
 
--- 1. KULLANICILAR (AbstractUser -> Member | Staff - Single Table Inheritance)
+-- 1. USERS (AbstractUser -> Member | Staff - Single Table Inheritance)
 CREATE TABLE IF NOT EXISTS users (
     id              VARCHAR(36)  PRIMARY KEY,
     user_number     VARCHAR(30)  NOT NULL UNIQUE,
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS users (
     created_at      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 2. KITAPLAR (Katalog Kayitlari)
+-- 2. BOOKS (Catalog Entries)
 CREATE TABLE IF NOT EXISTS books (
     id               VARCHAR(36)  PRIMARY KEY,
     isbn             VARCHAR(20)  NOT NULL UNIQUE,
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS books (
     updated_at       TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 3. FIZIKSEL KITAP KOPYALARI (State Pattern: BookCopyState)
+-- 3. PHYSICAL BOOK COPIES (State Pattern: BookCopyState)
 CREATE TABLE IF NOT EXISTS book_copies (
     id              VARCHAR(36) PRIMARY KEY,
     book_id         VARCHAR(36) NOT NULL REFERENCES books(id) ON DELETE RESTRICT,
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS book_copies (
     updated_at      TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 4. ODUNC ISLEMLERI (LoanTransaction extends AbstractLibraryTransaction)
+-- 4. LOANS (LoanTransaction extends AbstractLibraryTransaction)
 CREATE TABLE IF NOT EXISTS loans (
     id                 VARCHAR(36)    PRIMARY KEY,
     member_id          VARCHAR(36)    NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS loans (
     CHECK (due_date >= loan_date)
 );
 
--- 5. REZERVASYONLAR (ReservationTransaction extends AbstractLibraryTransaction)
+-- 5. RESERVATIONS (ReservationTransaction extends AbstractLibraryTransaction)
 CREATE TABLE IF NOT EXISTS reservations (
     id               VARCHAR(36) PRIMARY KEY,
     member_id        VARCHAR(36) NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS reservations (
     notes            TEXT
 );
 
--- 6. SISTEM AYARLARI (Singleton: LibraryConfigManager - Tek Satir)
+-- 6. SYSTEM SETTINGS (Singleton: LibraryConfigManager - Single Row)
 CREATE TABLE IF NOT EXISTS system_settings (
     id                    VARCHAR(36)    PRIMARY KEY CHECK (id = 'DEFAULT'),
     max_loan_books        INT            NOT NULL DEFAULT 3 CHECK (max_loan_books >= 1),
@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS system_settings (
     updated_at            TIMESTAMP      NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 7. BILDIRIMLER (Observer: MemberNotificationObserver)
+-- 7. NOTIFICATIONS (Observer: MemberNotificationObserver)
 CREATE TABLE IF NOT EXISTS notifications (
     id                VARCHAR(36)  PRIMARY KEY,
     user_id           VARCHAR(36)  NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS notifications (
     created_at        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- 8. DENETIM GUNLUGU (Observer: AuditLogObserver)
+-- 8. AUDIT LOGS (Observer: AuditLogObserver)
 CREATE TABLE IF NOT EXISTS audit_logs (
     id            VARCHAR(36) PRIMARY KEY,
     actor_user_id VARCHAR(36) REFERENCES users(id) ON DELETE SET NULL,
@@ -112,7 +112,7 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     created_at    TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Performans Indeksleri
+-- Performance Indexes
 CREATE INDEX IF NOT EXISTS idx_books_title_author ON books (title, author);
 CREATE INDEX IF NOT EXISTS idx_books_category     ON books (category);
 CREATE INDEX IF NOT EXISTS idx_book_copies_book   ON book_copies (book_id, status);
@@ -121,7 +121,7 @@ CREATE INDEX IF NOT EXISTS idx_loans_copy         ON loans (book_copy_id, status
 CREATE INDEX IF NOT EXISTS idx_res_book_status    ON reservations (book_id, status, request_date);
 CREATE INDEX IF NOT EXISTS idx_notif_user_read    ON notifications (user_id, is_read);
 
--- Varsayilan Sistem Ayarlari Satiri (Singleton baslangic verisi)
+-- Default System Settings Row (Singleton initial data)
 INSERT INTO system_settings (
     id, max_loan_books, loan_duration_days, daily_fine_amount, reservation_hold_days, active_fine_strategy
 ) VALUES (

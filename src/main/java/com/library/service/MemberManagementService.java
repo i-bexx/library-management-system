@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Personel tarafi uye yonetimi (Factory Method ile yeni uye olusturma, arama, detay/ceza ozeti).
+ * Staff member management service (creates new members via Factory Method, search, and detail/fine summary).
  */
 public class MemberManagementService {
 

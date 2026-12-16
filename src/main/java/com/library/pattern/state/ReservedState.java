@@ -4,7 +4,7 @@ import com.library.model.book.BookCopy;
 import com.library.model.enums.CopyStatus;
 
 /**
- * Rezervasyon icin ayrilmis (RESERVED) durumu.
+ * Reserved for pickup (RESERVED) state.
  */
 public class ReservedState implements BookCopyState {
 

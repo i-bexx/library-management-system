@@ -3,7 +3,7 @@ package com.library.ui;
 import com.library.model.user.AbstractUser;
 
 /**
- * Aktif masaustu oturumundaki giris yapmis kullaniciyi tutar.
+ * Holds the currently authenticated user for the active desktop session.
  */
 public class SessionContext {
 

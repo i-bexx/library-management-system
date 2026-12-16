@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * Kademeli artan ceza: ilk 7 gun standart gunluk ceza, 7. gunden sonraki her gun icin %50 zamli ceza uygulanir.
+ * Progressive fine strategy: standard daily rate for the first 7 days, then 1.5x daily rate from day 8 onward.
  */
 public class ProgressiveFineStrategy implements FineCalculationStrategy {
 

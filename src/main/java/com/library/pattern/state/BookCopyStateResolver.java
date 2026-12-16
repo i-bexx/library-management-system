@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 /**
- * Veritabanindan okunan CopyStatus enum degerini ilgili BookCopyState nesnesine esler.
+ * Maps a persisted CopyStatus enum value from the database to its corresponding BookCopyState instance.
  */
 public final class BookCopyStateResolver {
 

@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * OBSERVER DESIGN PATTERN (Subject / Yayinci):
- * Kayitli tum LibraryEventObserver bileşenlerini gevsek baglilikla bilgilendirir.
+ * OBSERVER DESIGN PATTERN (Subject / Publisher):
+ * Dispatches domain events to all subscribed LibraryEventObserver components with loose coupling.
  */
 public class LibraryEventManager {
 

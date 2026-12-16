@@ -1,7 +1,7 @@
 package com.library.model.enums;
 
 public enum Permission {
-    // Uye yetkileri
+    // Member permissions
     SEARCH_BOOKS,
     VIEW_OWN_PROFILE,
     UPDATE_OWN_PROFILE,
@@ -10,7 +10,7 @@ public enum Permission {
     CANCEL_OWN_RESERVATION,
     VIEW_OWN_NOTIFICATIONS,
 
-    // Personel yetkileri
+    // Staff permissions
     MANAGE_MEMBERS,
     VIEW_ALL_LOANS,
     MANAGE_BOOKS,

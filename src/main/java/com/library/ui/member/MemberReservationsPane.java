@@ -18,7 +18,7 @@ import javafx.scene.layout.VBox;
 import java.util.List;
 
 /**
- * Uyenin kendi rezervasyon taleplerini goruntuleme ve iptal etme ekrani.
+ * Displays and allows cancelling the member's own reservation requests.
  */
 public class MemberReservationsPane extends VBox {
 

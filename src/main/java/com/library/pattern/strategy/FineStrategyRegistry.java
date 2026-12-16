@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Kayitli ceza stratejilerini kod uzerinden cozumler.
+ * Resolves registered fine calculation strategies by their strategy code.
  */
 public final class FineStrategyRegistry {
 

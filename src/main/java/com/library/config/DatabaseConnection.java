@@ -11,8 +11,8 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 /**
- * PostgreSQL JDBC baglanti yoneticisi.
- * Baglanti ayarlarini proje kokundeki 'config.properties' dosyasindan okur.
+ * PostgreSQL JDBC connection manager.
+ * Reads database connection properties from 'config.properties' in the project root.
  */
 public final class DatabaseConnection {
 

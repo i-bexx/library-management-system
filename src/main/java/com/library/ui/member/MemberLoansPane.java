@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Uyenin mevcut aktif odunc kitaplari, gecikme gunleri ve tahmini gecikme cezalari.
+ * Displays the member's active loans, overdue days, and live fine estimates.
  */
 public class MemberLoansPane extends VBox {
 

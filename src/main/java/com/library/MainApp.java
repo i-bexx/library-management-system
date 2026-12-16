@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 /**
- * PRJ-1: Kutuphane Yonetim Sistemi - JavaFX Masaustu Uygulamasi.
+ * PRJ-1: Library Management System - JavaFX Desktop Application.
  */
 public class MainApp extends Application {
 
@@ -34,7 +34,7 @@ public class MainApp extends Application {
         sessionContext.clear();
         LoginView loginView = new LoginView(libraryContext, user -> {
             sessionContext.setCurrentUser(user);
-            // Giris sonrasi Singleton ayarlari veritabanindan guncel okunur
+            // Reload Singleton settings from the database after login
             try {
                 libraryContext.getSettingsRepository().loadIntoSingleton();
             } catch (Exception ignored) {

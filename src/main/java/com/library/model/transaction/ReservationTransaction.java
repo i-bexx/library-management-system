@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Rezervasyon islemi somut alt sinifi (AbstractLibraryTransaction'dan turer).
+ * Concrete subclass representing a book reservation transaction (extends AbstractLibraryTransaction).
  */
 public class ReservationTransaction extends AbstractLibraryTransaction {
 
@@ -18,7 +18,7 @@ public class ReservationTransaction extends AbstractLibraryTransaction {
     private LocalDateTime expiresAt;
     private ReservationStatus status;
 
-    // UI gosterimi icin join alanlari
+    // Transient joined fields for UI display
     private String memberName;
     private String memberNumber;
     private String bookTitle;

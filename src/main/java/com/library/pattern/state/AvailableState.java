@@ -4,7 +4,7 @@ import com.library.model.book.BookCopy;
 import com.library.model.enums.CopyStatus;
 
 /**
- * Rafta / Mevcut (AVAILABLE) durumu.
+ * On-shelf / Available (AVAILABLE) state.
  */
 public class AvailableState implements BookCopyState {
 

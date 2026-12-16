@@ -15,8 +15,7 @@ import com.library.repository.*;
 import java.math.BigDecimal;
 
 /**
- * Uygulamanin tum repository, observer, singleton, servis ve facade bilesenlerini
- * baslangicta birbirine baglayan merkezi uygulama baglami.
+ * Central application context wiring all repositories, singletons, observers, services, and facade at startup.
  */
 public class LibraryContext {
 
@@ -47,21 +46,21 @@ public class LibraryContext {
         this.notificationRepository = new NotificationRepository();
         this.auditLogRepository = new AuditLogRepository();
 
-        // SINGLETON: Ayarlari veritabanindan yukle
+        // SINGLETON: Load persisted system settings from PostgreSQL
         this.configManager = LibraryConfigManager.getInstance();
         try {
             this.settingsRepository.loadIntoSingleton();
         } catch (Exception ignored) {
-            // Ilk baglanti kurulmadan acilirsa varsayilan degerlerle devam eder
+            // Falls back to defaults if database connection is not yet configured
         }
 
-        // OBSERVER: 3 somut dinleyiciyi Subject'e kaydet
+        // OBSERVER: Subscribe all 3 concrete observers to the Subject
         this.eventManager = new LibraryEventManager();
         this.eventManager.subscribe(new ReservationQueueObserver(reservationRepository, notificationRepository));
         this.eventManager.subscribe(new MemberNotificationObserver(notificationRepository));
         this.eventManager.subscribe(new AuditLogObserver(auditLogRepository));
 
-        // Servisler & FACADE
+        // Services & FACADE
         this.authService = new AuthService(userRepository);
         this.bookCatalogService = new BookCatalogService(bookRepository, bookCopyRepository, authService, eventManager);
         this.memberManagementService = new MemberManagementService(userRepository, loanRepository, authService, eventManager);

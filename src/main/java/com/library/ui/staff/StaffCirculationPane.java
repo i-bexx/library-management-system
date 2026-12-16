@@ -20,7 +20,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Personel Odunc Verme & Iade Alma Masasi (Facade + Singleton + State + Strategy + Observer).
+ * Staff Loan & Return Desk (coordinates Facade, Singleton, State, Strategy, and Observer).
  */
 public class StaffCirculationPane extends VBox {
 
@@ -39,7 +39,7 @@ public class StaffCirculationPane extends VBox {
         Label header = new Label("Odunc Verme ve Iade Masasi");
         header.getStyleClass().add("section-title");
 
-        // 1. Odunc Verme Karti
+        // 1. Borrow Book Card
         VBox borrowCard = new VBox(10);
         borrowCard.getStyleClass().add("card");
         borrowCard.setPadding(new Insets(16));
@@ -66,7 +66,7 @@ public class StaffCirculationPane extends VBox {
 
         borrowCard.getChildren().addAll(borrowTitle, borrowRow);
 
-        // 2. Aktif Oduncler ve Iade Al
+        // 2. Active Loans and Return Section
         Label activeTitle = new Label("Aktif Odunc Kayitlari");
         activeTitle.setStyle("-fx-font-weight: bold; -fx-font-size: 15px;");
 

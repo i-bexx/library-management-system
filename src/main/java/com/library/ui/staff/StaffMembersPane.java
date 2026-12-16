@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Personel Uye Yonetimi (Factory Method ile yeni uye kaydi, arama, guncelleme ve uye detayi/ceza ozeti).
+ * Staff Member Management View (creates members via Factory Method, search, edit, and loan/fine detail view).
  */
 public class StaffMembersPane extends VBox {
 

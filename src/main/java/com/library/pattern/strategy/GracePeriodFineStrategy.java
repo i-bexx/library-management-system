@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 /**
- * Hosgoru sureli ceza: ilk 2 gun cezasizdir, 3. gunden itibaren her gun icin standart ceza uygulanir.
+ * Grace-period fine strategy: first 2 overdue days are free; standard daily rate applies starting day 3.
  */
 public class GracePeriodFineStrategy implements FineCalculationStrategy {
 

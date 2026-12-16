@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Kitap katalogu (CRUD + Arama) ve fiziksel kitap kopyasi envanter servisi.
+ * Book catalog (CRUD + search) and physical book copy inventory management service.
  */
 public class BookCatalogService {
 

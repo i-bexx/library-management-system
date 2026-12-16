@@ -4,8 +4,8 @@ import com.library.model.book.BookCopy;
 import com.library.model.enums.CopyStatus;
 
 /**
- * Hasarli (DAMAGED) durumu.
- * Onarilip rafa geri konmadikca odunc verilemez veya rezerve edilemez.
+ * Damaged (DAMAGED) state.
+ * Cannot be loaned or reserved until repaired and restored to the shelf.
  */
 public class DamagedState implements BookCopyState {
 

@@ -16,8 +16,8 @@ import javafx.scene.layout.VBox;
 import java.util.List;
 
 /**
- * Uye Kitap Arama ve Rezervasyon Talebi Ekrani.
- * Arama sonuclarinda toplam, oduncte, uygun kopya sayisi ve raf bilgisi gosterilir.
+ * Member Book Search and Reservation Request View.
+ * Displays total, loaned, and available copy counts along with shelf location in search results.
  */
 public class MemberBookSearchPane extends VBox {
 

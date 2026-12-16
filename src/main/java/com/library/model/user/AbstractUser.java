@@ -8,9 +8,9 @@ import java.time.LocalDateTime;
 import java.util.Set;
 
 /**
- * ABSTRACT CLASS 1: Sistemdeki tum kullanicilarin (Member ve Staff) ortak soyut ust sinifi.
- * Kimlik bilgileri, iletisim guncelleme ve sifre dogrulama ortak davranislarini tanimlar;
- * rol ve yetkileri alt siniflara polimorfik olarak devreder.
+ * ABSTRACT CLASS 1: Base abstract superclass for all system users (Member and Staff).
+ * Defines shared identity fields, contact info updates, and password verification,
+ * while delegating roles and permissions polymorphically to concrete subclasses.
  */
 public abstract class AbstractUser {
 

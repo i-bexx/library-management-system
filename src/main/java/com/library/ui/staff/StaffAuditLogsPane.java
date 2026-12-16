@@ -16,7 +16,7 @@ import javafx.scene.layout.VBox;
 import java.util.List;
 
 /**
- * AuditLogObserver tarafindan PostgreSQL'e yazilan islem gunlugu ekrani.
+ * Audit Log View displaying system activity persisted to PostgreSQL by AuditLogObserver.
  */
 public class StaffAuditLogsPane extends VBox {
 

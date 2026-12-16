@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 /**
- * OBSERVER 3: Sistemdeki tum kritik hareketleri PostgreSQL 'audit_logs' tablosuna kaydeder.
+ * OBSERVER 3: Persists all critical system actions into the PostgreSQL 'audit_logs' table.
  */
 public class AuditLogObserver implements LibraryEventObserver {
 

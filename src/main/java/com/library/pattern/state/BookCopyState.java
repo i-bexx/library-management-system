@@ -4,8 +4,8 @@ import com.library.model.book.BookCopy;
 import com.library.model.enums.CopyStatus;
 
 /**
- * STATE DESIGN PATTERN (Zorunlu Desen 3):
- * Fiziksel kitap kopyasinin 5 durumdaki davranis ve gecis sozlesmesi.
+ * STATE DESIGN PATTERN (Required Pattern 3):
+ * Contract defining behavior and legal transitions across all 5 physical book copy states.
  */
 public interface BookCopyState {
 

@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Factory Method somut ureticisi: Kutuphane uyesi (Member) ve MBR-... numarasi uretir.
+ * Concrete Factory Method creator: produces a library Member with an MBR-... user number.
  */
 public class MemberFactory extends UserFactory {
 

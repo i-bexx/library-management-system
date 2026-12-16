@@ -9,7 +9,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
 /**
- * Kendi profilini goruntuleme ve iletisim/sifre bilgilerini guncelleme ekrani.
+ * Displays the user's own profile and allows updating contact details and password.
  */
 public class ProfilePane extends VBox {
 

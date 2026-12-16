@@ -8,7 +8,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Kutuphane uyesi somut alt sinifi (AbstractUser'dan turer).
+ * Concrete subclass representing a library member (extends AbstractUser).
  */
 public class Member extends AbstractUser {
 

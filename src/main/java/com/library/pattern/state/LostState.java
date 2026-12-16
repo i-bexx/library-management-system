@@ -4,8 +4,8 @@ import com.library.model.book.BookCopy;
 import com.library.model.enums.CopyStatus;
 
 /**
- * Kayip (LOST) durumu.
- * Bulunup rafa geri konmadikca odunc verilemez veya rezerve edilemez.
+ * Lost (LOST) state.
+ * Cannot be loaned or reserved until found and restored to the shelf.
  */
 public class LostState implements BookCopyState {
 

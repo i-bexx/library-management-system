@@ -3,8 +3,8 @@ package com.library.pattern.strategy;
 import java.math.BigDecimal;
 
 /**
- * STRATEGY DESIGN PATTERN (Ek Desen 1):
- * Gecikme cezasi hesaplama politikasini calisma zamaninda degistirebilmeyi saglar.
+ * STRATEGY DESIGN PATTERN (Additional Pattern 1):
+ * Enables switching overdue fine calculation policies at runtime.
  */
 public interface FineCalculationStrategy {
 

@@ -22,7 +22,7 @@
     </properties>
 
     <dependencies>
-        <!-- JavaFX Masaustu Arayuzu -->
+        <!-- JavaFX Desktop UI -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -34,21 +34,21 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- PostgreSQL JDBC Surucusu -->
+        <!-- PostgreSQL JDBC Driver -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>${postgresql.version}</version>
         </dependency>
 
-        <!-- Guvenli Sifre Hashleme (BCrypt) -->
+        <!-- Secure Password Hashing (BCrypt) -->
         <dependency>
             <groupId>org.mindrot</groupId>
             <artifactId>jbcrypt</artifactId>
             <version>${jbcrypt.version}</version>
         </dependency>
 
-        <!-- Unit Testler (JUnit 5) -->
+        <!-- Unit Tests (JUnit 5) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

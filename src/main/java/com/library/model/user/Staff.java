@@ -8,7 +8,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Kutuphane personeli somut alt sinifi (AbstractUser'dan turer).
+ * Concrete subclass representing a library staff member (extends AbstractUser).
  */
 public class Staff extends AbstractUser {
 

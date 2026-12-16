@@ -23,10 +23,9 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * FACADE DESIGN PATTERN (Ek Desen 2 - Structural):
- * Odunc verme, iade alma, ceza hesaplama ve rezervasyon islemlerinde bir arada calisan
- * Repository'ler, Singleton Config, State, Strategy ve Observer alt sistemlerini
- * arayuz katmanina tek ve sade bir cephe arkasindan sunar.
+ * FACADE DESIGN PATTERN (Additional Pattern 2 - Structural):
+ * Coordinates repositories, Singleton config, State, Strategy, and Observer subsystems behind
+ * a single clean high-level API for borrowing, returning, fine calculation, and reservations.
  */
 public class LibraryCirculationFacade {
 
@@ -57,7 +56,7 @@ public class LibraryCirculationFacade {
     }
 
     /**
-     * Personel tarafindan bir uye adina odunc verme islemi.
+     * Issues a loan for a member on behalf of a staff user.
      */
     public LoanTransaction borrowBook(String memberId, String bookCopyId, String staffId) {
         AbstractUser user = userRepository.findById(memberId)
@@ -82,7 +81,7 @@ public class LibraryCirculationFacade {
             throw new IllegalStateException("Uyenin elinde bu kitabin baska bir kopyasi zaten oduncte bulunuyor.");
         }
 
-        // Eger kopya RESERVED ise yalnizca rezervasyon sahibi uyeye verilebilir
+        // If the copy is RESERVED, only the reservation owner can borrow it
         Optional<ReservationTransaction> matchedReservation = Optional.empty();
         if (copy.getStatus() == CopyStatus.RESERVED) {
             Optional<ReservationTransaction> readyRes = reservationRepository.findReadyByAssignedCopyId(copy.getId());
@@ -92,7 +91,7 @@ public class LibraryCirculationFacade {
             matchedReservation = readyRes;
         }
 
-        // STATE PATTERN: Kopya uygun degilse (LOANED/DAMAGED/LOST) IllegalStateException firlatir
+        // STATE PATTERN: throws IllegalStateException if copy is LOANED/DAMAGED/LOST
         copy.loan();
         bookCopyRepository.update(copy);
 
@@ -134,8 +133,8 @@ public class LibraryCirculationFacade {
     }
 
     /**
-     * Sequence Diagram 1 ile birebir uyumlu:
-     * Kitap iade alma, Strategy ile ceza hesaplama, State gecisi ve Observer bildirimleri.
+     * Matches Sequence Diagram 1:
+     * Processes book return, Strategy fine calculation, State transition, and Observer notifications.
      */
     public ReturnResult returnBook(String loanId, String staffId, boolean isDamaged) {
         LoanTransaction loan = loanRepository.findActiveLoanById(loanId)
@@ -158,7 +157,7 @@ public class LibraryCirculationFacade {
 
         boolean hasPendingReservation = !isDamaged && reservationRepository.hasPendingReservationForBook(copy.getBookId());
 
-        // STATE PATTERN gecisi
+        // STATE PATTERN transition
         if (isDamaged) {
             copy.markDamaged();
         } else {
@@ -176,7 +175,7 @@ public class LibraryCirculationFacade {
                 ? " (" + lateDays + " gun gecikme, " + fineAmount + " TL ceza)"
                 : " (Zamaninda iade)";
 
-        // OBSERVER PATTERN: ReservationQueueObserver + MemberNotificationObserver + AuditLogObserver tetiklenir
+        // OBSERVER PATTERN: triggers ReservationQueueObserver, MemberNotificationObserver, and AuditLogObserver
         eventManager.notifyObservers(new LibraryEvent(
                 EventType.BOOK_RETURNED,
                 staffId,
@@ -194,7 +193,7 @@ public class LibraryCirculationFacade {
     }
 
     /**
-     * Uyenin uygun kitap icin rezervasyon talebi olusturmasi (bekleme listesi / FIFO).
+     * Creates a FIFO reservation request for an eligible book on behalf of a member.
      */
     public ReservationTransaction createReservation(String memberId, String bookId) {
         AbstractUser user = userRepository.findById(memberId)
@@ -239,7 +238,7 @@ public class LibraryCirculationFacade {
     }
 
     /**
-     * Personelin bekleyen bir rezervasyonu uygun (AVAILABLE) bir fiziksel kopyayla iliskilendirmesi.
+     * Assigns an AVAILABLE physical copy to a pending reservation (staff operation).
      */
     public ReservationTransaction assignCopyToReservation(String reservationId, String bookCopyId, String staffId) {
         ReservationTransaction reservation = reservationRepository.findById(reservationId)
@@ -280,7 +279,7 @@ public class LibraryCirculationFacade {
     }
 
     /**
-     * Rezervasyon iptali: Ayrilmis bir kopya varsa siradaki rezervasyona aktarilir veya rafa (AVAILABLE) doner.
+     * Cancels a reservation: if a copy was assigned, hands it to the next waiting member or returns it to AVAILABLE.
      */
     public void cancelReservation(String reservationId, String actorId, boolean isStaff) {
         ReservationTransaction reservation = reservationRepository.findById(reservationId)

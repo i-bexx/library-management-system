@@ -6,7 +6,7 @@ import com.library.repository.UserRepository;
 import com.library.util.PasswordUtil;
 
 /**
- * Kimlik dogrulama, rol bazli yetkilendirme (RBAC) ve kullanici profil guncelleme servisi.
+ * Authentication, role-based access control (RBAC), and user profile update service.
  */
 public class AuthService {
 

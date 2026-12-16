@@ -4,8 +4,8 @@ import com.library.model.book.BookCopy;
 import com.library.model.enums.CopyStatus;
 
 /**
- * Oduncte (LOANED) durumu.
- * Tekrar odunc verilemez; iade sirasinda bekleyen rezervasyon varsa RESERVED, yoksa AVAILABLE olur.
+ * Loaned (LOANED) state.
+ * Cannot be loaned again; on return transitions to RESERVED if a reservation is pending, otherwise AVAILABLE.
  */
 public class LoanedState implements BookCopyState {
 

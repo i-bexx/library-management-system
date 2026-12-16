@@ -3,7 +3,7 @@ package com.library.model.book;
 import java.time.LocalDateTime;
 
 /**
- * Kitap katalog kaydi. Fiziksel kopyalar BookCopy sinifi ile ayri yonetilir.
+ * Book catalog entry. Physical copies are managed separately via BookCopy.
  */
 public class Book {
 

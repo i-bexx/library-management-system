@@ -9,8 +9,8 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 /**
- * OBSERVER 2: Kutuphane olaylarinda ilgili uyeye PostgreSQL 'notifications' tablosuna
- * kalici sistem ici bildirim kaydeder.
+ * OBSERVER 2: Persists in-app notifications for the target member into the PostgreSQL
+ * 'notifications' table whenever relevant library events occur.
  */
 public class MemberNotificationObserver implements LibraryEventObserver {
 

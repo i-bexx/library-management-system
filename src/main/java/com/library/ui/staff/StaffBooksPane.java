@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Personel Kitap Katalogu CRUD ve Arama Ekrani.
+ * Staff Book Catalog CRUD and Search View.
  */
 public class StaffBooksPane extends VBox {
 

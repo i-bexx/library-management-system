@@ -5,7 +5,7 @@ import com.library.model.enums.EventType;
 import java.time.LocalDateTime;
 
 /**
- * Observer deseninde Subject'ten dinleyicilere iletilen olay nesnesi.
+ * Event payload dispatched from the Subject to subscribed observers.
  */
 public class LibraryEvent {
 

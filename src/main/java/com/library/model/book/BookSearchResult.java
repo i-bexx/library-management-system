@@ -1,7 +1,7 @@
 package com.library.model.book;
 
 /**
- * Kitap arama sonuclarinda katalog bilgisiyle birlikte kopya sayim ozetlerini tasir.
+ * DTO carrying catalog book details alongside aggregated physical copy counts for search results.
  */
 public class BookSearchResult {
 

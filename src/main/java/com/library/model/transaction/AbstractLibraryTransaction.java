@@ -3,8 +3,8 @@ package com.library.model.transaction;
 import java.time.LocalDateTime;
 
 /**
- * ABSTRACT CLASS 2: Kutuphane islemlerinin (LoanTransaction ve ReservationTransaction)
- * ortak soyut ust sinifi.
+ * ABSTRACT CLASS 2: Base abstract superclass for library transactions
+ * (LoanTransaction and ReservationTransaction).
  */
 public abstract class AbstractLibraryTransaction {
 

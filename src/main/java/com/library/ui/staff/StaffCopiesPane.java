@@ -17,7 +17,7 @@ import javafx.scene.layout.VBox;
 import java.util.List;
 
 /**
- * Fiziksel Kitap Kopyasi Envanteri ve State Pattern Durum Yonetimi Ekrani.
+ * Physical Book Copy Inventory and State Pattern Lifecycle Management View.
  */
 public class StaffCopiesPane extends VBox {
 
